@@ -41,25 +41,26 @@ requiring root/administrator permissions.
 
 1. Necessary dependencies:
 
-   1.1: Minimal software building tools like C compiler, Make, and other
-        tools found on any Unix-like operating system (GNU/Linux, BSD, Mac
-        OS, and others). All necessary dependencies will be built from
-        source (for use only within this project) by the `./project
-        configure` script (next step).
+   1.1: Minimal software building tools like C compiler and Tar that are
+        found on any Unix-like operating system (GNU/Linux, BSD, Mac OS,
+        and others). All necessary dependencies will be downloaded and
+        built from source (for use only within this project) by the
+        `./project configure` script.
 
    1.2: (OPTIONAL) Tarball of dependencies. If they are already present (in
         a directory given at configuration time), they will be
         used. Otherwise, a downloader (`wget` or `curl`) will be necessary
         to download any necessary tarball. The necessary tarballs are also
         collected in the archived project on
-        [https://doi.org/10.5281/zenodo.XXXXXXX](XXXXXXX). Just unpack that
-        tarball and you should see all the tarballs of this project's
-        software. When `./project configure` asks for the "software tarball
-        directory", give the address of the unpacked directory that has all
-        the tarballs. [[TO AUTHORS: UPLOAD THE SOFTWARE TARBALLS WITH YOUR
-        DATA AND PROJECT SOURCE TO ZENODO OR OTHER SIMILAR SERVICES. THEN
-        ADD THE DOI/LINK HERE. DON'T FORGET THAT THE SOFTWARE ARE A
-        CRITICAL PART OF YOUR WORK'S REPRODUCIBILITY.]]
+        [Zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX). Just
+        unpack that tarball and you should see all the tarballs of this
+        project's software. When `./project configure` asks for the
+        "software tarball directory", give the address of the unpacked
+        directory that has all the tarballs. [[TO AUTHORS: UPLOAD THE
+        SOFTWARE TARBALLS WITH YOUR DATA AND PROJECT SOURCE TO ZENODO OR
+        OTHER SIMILAR SERVICES. THEN ADD THE DOI/LINK HERE. DON'T FORGET
+        THAT THE SOFTWARE ARE A CRITICAL PART OF YOUR WORK'S
+        REPRODUCIBILITY.]]
 
 2. Configure the environment (top-level directories in particular) and
    build all the necessary software for use in the next step. It is

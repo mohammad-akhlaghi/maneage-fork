@@ -246,7 +246,7 @@ $(idircustom):; mkdir $@
 # reference for all software if their '-url' variable isn't defined (in
 # 'reproduce/software/config/urls.conf').
 downloadwrapper = ./reproduce/analysis/bash/download-multi-try.sh
-maneage_backup_urls := $(shell awk '!/^#/{printf "%s ", $$1}' \
+maneage_backup_urls := $(shell awk '!/^#/ && NF {printf "%s ", $$1}' \
                                reproduce/software/config/servers-backup.conf)
 backupservers_all = $(user_backup_urls) $(maneage_backup_urls)
 topbackupserver = $(word 1, $(backupservers_all))
@@ -471,7 +471,8 @@ $(ibidir)/cfitsio-$(cfitsio-version):
 	               --with-bzip2=$(idir), , \
 	               make fpack funpack)
 	rm $$customtar
-	echo "CFITSIO $(cfitsio-version)" > $@
+	cp $(dtexdir)/cfitsio.tex $(ictdir)/
+	echo "CFITSIO $(cfitsio-version) \citep{cfitsio}" > $@
 
 $(ibidir)/cairo-$(cairo-version): \
                 $(ibidir)/libxt-$(libxt-version) \
@@ -499,7 +500,8 @@ $(ibidir)/eigen-$(eigen-version):
 	ln -s $(iidir)/eigen3 $(iidir)/Eigen   # Others expect 'Eigen'.
 	cd $$topdir
 	rm -rf $(ddir)/eigen-$(eigen-version)
-	echo "Eigen $(eigen-version)" > $@
+	cp $(dtexdir)/eigen.tex $(ictdir)/
+	echo "Eigen $(eigen-version) \citep{eigen}" > $@
 
 # GNU Emacs is an advanced text editor (among many other things!), so it
 # isn't directly related to the analysis phase of a project. However, it
@@ -566,7 +568,7 @@ $(ibidir)/fftw-$(fftw-version):
 	                                             --enable-float)
 	$(call gbuild, fftw-$(fftw-version), static, $$opts \
 	                                             --enable-long-double)
-	cp -pv $(dtexdir)/fftw.tex $(ictdir)/
+	cp $(dtexdir)/fftw.tex $(ictdir)/
 	echo "FFTW $(fftw-version) \citep{fftw}" > $@
 
 # 2026-02-20 'framel' is needed by the python package lalsuite, which is
@@ -604,7 +606,8 @@ $(ibidir)/gsl-$(gsl-version):
 	tarball=gsl-$(gsl-version).tar.lz
 	$(call import-source, $(gsl-url), $(gsl-checksum))
 	$(call gbuild, gsl-$(gsl-version), static)
-	echo "GNU Scientific Library $(gsl-version)" > $@
+	cp $(dtexdir)/gsl.tex $(ictdir)/
+	echo "GNU Scientific Library $(gsl-version) \citep{gsl}" > $@
 
 $(ibidir)/hdf5-$(hdf5-version): $(ibidir)/openmpi-$(openmpi-version)
 	export CC=mpicc
@@ -931,7 +934,7 @@ $(ibidir)/ninjabuild-$(ninjabuild-version): $(ibidir)/cmake-$(cmake-version)
 	cmake -Bbuild-cmake
 	cmake --build build-cmake -j$(numthreads)
 	./build-cmake/ninja_test
-	cp -pv build-cmake/ninja $(ibdir)/
+	cp build-cmake/ninja $(ibdir)/
 	cd ..
 	rm -rf ninjabuild-$(ninjabuild-version)
 	echo "Ninja build system $(ninjabuild-version)" > $@
@@ -991,7 +994,8 @@ $(ibidir)/openblas-$(openblas-version):
 	make PREFIX=$(idir) install
 	cd ..
 	rm -rf openblas-$(openblas-version)
-	echo "OpenBLAS $(openblas-version)" > $@
+	cp $(dtexdir)/openblas.tex $(ictdir)/
+	echo "OpenBLAS $(openblas-version) \citep{openblas}" > $@
 
 $(ibidir)/openmpi-$(openmpi-version):
 	tarball=openmpi-$(openmpi-version).tar.lz
@@ -1001,7 +1005,8 @@ $(ibidir)/openmpi-$(openmpi-version):
 	               --with-hwloc=internal \
 	               --without-verbs, \
 	               -j$(numthreads) V=1)
-	echo "Open MPI $(openmpi-version)" > $@
+	cp $(dtexdir)/openmpi.tex $(ictdir)/
+	echo "Open MPI $(openmpi-version) \citep{openmpi}" > $@
 
 # IMPORTANT NOTE: The build instructions for OpenSSH are defined here, but
 # it is best that it not be prerequisite of any program and thus not built
@@ -1348,7 +1353,8 @@ $(ibidir)/wcslib-$(wcslib-version): $(ibidir)/cfitsio-$(cfitsio-version)
 	  install_name_tool -id $(ildir)/libwcs.$(wcslib-version).dylib \
 	                        $(ildir)/libwcs.$(wcslib-version).dylib
 	fi
-	echo "WCSLIB $(wcslib-version)" > $@
+	cp $(dtexdir)/wcslib.tex $(ictdir)/
+	echo "WCSLIB $(wcslib-version) \citep{wcslib}" > $@
 
 
 
@@ -1763,7 +1769,7 @@ $(ibidir)/imfit-$(imfit-version): \
 	cp $(dtexdir)/imfit.tex $(ictdir)/
 	cd ..
 	rm -rf $$unpackdir
-	echo "Imfit $(imfit-version) \citep{imfit2015}" > $@
+	echo "Imfit $(imfit-version) \citep{imfit}" > $@
 
 # jq (to parse JSON files on the command-line) uses the external Oniguruma
 # regular expression library that has ended development in 2025-04-24, see
@@ -1911,7 +1917,7 @@ $(ibidir)/parallel-$(parallel-version):
 	echo "will cite" | $(ibdir)/parallel --citation
 
 #	Copy the BibTeX source of the citation and finish.
-	cp -pv $(dtexdir)/parallel.tex $(ictdir)/
+	cp $(dtexdir)/parallel.tex $(ictdir)/
 	echo "GNU Parallel $(parallel-version) \citep{parallel}" > $@
 
 $(ibidir)/patch-$(patch-version):

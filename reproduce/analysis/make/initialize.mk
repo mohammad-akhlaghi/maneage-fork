@@ -84,8 +84,8 @@ pconfdir    = reproduce/analysis/config
 # like Zenodo (see the "Publication checklist" in 'README-hacking.md').
 #
 # [1] https://scixplorer.org/abs/2026A&A...709A.210E
+figdir = $(texdir)/figures
 drdir = $(badir)/data-release
-figdir = $(texdir)/figures-data
 $(figdir) $(drdir):; mkdir $@
 
 
@@ -683,6 +683,7 @@ $(mtexdir)/initialize.tex:
 	@d=$$(git show -s --format=%aD HEAD | awk '{print $$2, $$3, $$4}')
 	echo "\newcommand{\projectdate}{$$d}" > $@
 	echo "\newcommand{\projecttitle}{$(metadata-title)}" >> $@
+	echo "\newcommand{\projectkeywords}{$(metadata-keywords)}" >> $@
 	echo "\newcommand{\projectversion}{$(project-commit-hash)}" >> $@
 	echo "\newcommand{\projectgitrepo}{$(metadata-git-repository)}" >> $@
 	echo "\newcommand{\projectcopyrightowner}{$(metadata-copyright-owner)}" >> $@

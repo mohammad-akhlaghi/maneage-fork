@@ -117,9 +117,22 @@
   \usebibmacro{begentry}%
   \usebibmacro{author/translator+others}%
   \newunit%
-  \ifdefined\makethesis\printtext{\usebibmacro{title}}\fi%
-  \newunit%
   \printtext[doilink]{\usebibmacro{journal}}%
+  \addcomma%
+  \printtext[adslink]{\printfield{volume}}%
+  \addcomma%
+  \printtext[arxivlink]{\printfield{pages}}%
+  \addperiod%
+}
+
+\DeclareBibliographyDriver{inproceedings}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \newunit%
+  \printtext{\usebibmacro{title}}%
+  \addperiod%
+  \printtext{\usebibmacro{booktitle}}%
   \addcomma%
   \printtext[adslink]{\printfield{volume}}%
   \addcomma%
@@ -140,6 +153,9 @@
   \addspace%
   \printfield[googlebookslink]{edition}%
   \printtext{ ed.}%
+  \addperiod%
+  \addspace%
+  \printfield{isbn}%
   \addperiod%
 }
 

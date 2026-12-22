@@ -42,12 +42,15 @@
 #   directory.
 #
 # Notes:
+
 #  - The LD_LIBRARY_PATH correction is because we build the dependencies of
 #    the downloaders (Wget or cURL) before they are built them selves. In
 #    the time between the installation of the downloader dependencies and
-#    the downloader, the Gnuastro libraries may cause crashes in the host's
-#    downloader since normally, Gnuastro's library has higher precedence in
-#    'LD_LIBRARY_PATH'.
+#    the downloader, the Maneage libraries may cause crashes in the host's
+#    downloader. This is because normally, Maneage's library has higher
+#    precedence in 'LD_LIBRARY_PATH'. Note that 'ldpathorig' is only
+#    present in 'basic.mk' because it is only there that we have this
+#    problem.
 import-source = final=$(tdir)/$$tarball; \
 	url=$(strip $(1)); \
 	exp_checksum="$(strip $(2))"; \
@@ -95,7 +98,7 @@ import-source = final=$(tdir)/$$tarball; \
 	        export LD_LIBRARY_PATH=$(ldpathorig); \
 	      fi; \
 	      checksum=$$(sha512sum "$$unchecked" | awk '{print $$1}'); \
-	      if [ LD_LIBRARY_PATH = $(ldpathorig) ]; then \
+	      if [ x$$LD_LIBRARY_PATH = x$(ldpathorig) ]; then \
 	        export LD_LIBRARY_PATH=$(LD_LIBRARY_PATH); \
 	      fi; \
 	      if [ x"$$checksum" = x"$$exp_checksum" ]; then \

@@ -1,8 +1,5 @@
 # Maneage development
 
-Copyright (C) 2018-2026 Mohammad Akhlaghi <mohammad@akhlaghi.org>\
-See the end of the file for license conditions.
-
 Maneage (Managing data lineage) is a customizable workflow controller
 program, providing low-level control over a project's data lineage and its
 history for a designing and operating fully reproducible project. Maneage
@@ -24,6 +21,8 @@ so please join us if you are interested. The "Development Workflow" section
 below describes our general development workflow. One of our planned tasks
 is to write a fully featured documentation (similar to the [Gnuastro
 documentation](https://www.gnu.org/software/gnuastro/manual)).
+
+See the end of the file for copyright and license information.
 
 [[_TOC_]]
 
@@ -53,11 +52,14 @@ been explained here), please let us know to correct it.
      the default `origin` remote server to specify that this is Maneage's
      remote server. This will allow you to use the conventional `origin`
      name for your own project as shown in the next steps. Second, you will
-     create and go into the conventional `main` branch to start
-     committing in your project later.
+     create and go into the conventional `main` branch to start committing
+     in your project later. If the clone fails due to server issues, we
+     also keep the following backups uptodate (just swap the URL in the
+     `git clone` command: https://codeberg.org/maneage/project or
+     https://github.com/mohammad-akhlaghi/maneage-fork
 
      ```shell
-     $ git clone https://git.maneage.org/project.git    # Clone/copy the project and its history.
+     $ git clone https://gitlab.com/maneage/project     # Clone/copy the project and its history.
      $ mv project my-project                            # Change the name to your project's name.
      $ cd my-project                                    # Go into the cloned directory.
      $ git remote rename origin origin-maneage          # Rename current/only remote to "origin-maneage".
@@ -149,24 +151,24 @@ been explained here), please let us know to correct it.
  5. **Setup the remote**: You can use any [hosting
      facility](https://en.wikipedia.org/wiki/Comparison_of_source_code_hosting_facilities)
      that supports Git to keep an online copy of your project's version
-     controlled history. We recommend [GitLab](https://gitlab.com) because
-     it is [more ethical (although not
-     perfect)](https://www.gnu.org/software/repo-criteria-evaluation.html),
-     and later you can also host GitLab on your own server. Anyway, create
-     an account in your favorite hosting facility (if you don't already
-     have one), and define a new project there. Please make sure *the newly
-     created project is empty* (some services ask to include a `README` in
-     a new project which is bad in this scenario, and will not allow you to
-     push to it). It will give you a URL (usually starting with `git@` and
-     ending in `.git`), put this URL in place of `XXXXXXXXXX` in the first
-     command below. With the second command, "push" your `main` branch to
-     your `origin` remote, and (with the `--set-upstream` option) set them
-     to track/follow each other. However, the `maneage` branch is currently
-     tracking/following your `origin-maneage` remote (automatically set
-     when you cloned Maneage). So when pushing the `maneage` branch to your
-     `origin` remote, you _shouldn't_ use `--set-upstream`. With the last
-     command, you can actually check this (which local and remote branches
-     are tracking each other).
+     controlled history. We recommend [Codeberg](https://codeberg.org) or
+     [GitLab](https://gitlab.com) which are [more
+     ethical](https://www.gnu.org/software/repo-criteria-evaluation.html). After
+     selecting your host, create an account there and start a new
+     project/repository. Please make sure *the newly created project is
+     empty* (some services ask to include a `README` in a new project which
+     is bad in this scenario, and will not allow you to push to it). Once
+     you have made the repository, you can get the repository's address
+     (usually starting with `git@` and ending in `.git`), put this URL in
+     place of `XXXXXXXXXX` in the first command below. With the second
+     command, "push" your `main` branch to your `origin` remote, and (with
+     the `--set-upstream` option) set them to track/follow each
+     other. However, the `maneage` branch is currently tracking/following
+     your `origin-maneage` remote (automatically set when you cloned
+     Maneage). So when pushing the `maneage` branch to your `origin`
+     remote, you _shouldn't_ use `--set-upstream`. With the last command,
+     you can actually check this (which local and remote branches are
+     tracking each other).
 
      ```shell
      git remote add origin XXXXXXXXXX        # Newly created repo is now called 'origin'.
@@ -471,7 +473,7 @@ project with. If this is the case, you can add the `origin-maneage` remote
 and define the `maneage` branch from it using the steps below:
 
 ```shell
-$ git remote add origin-maneage https://git.maneage.org/project.git
+$ git remote add origin-maneage https://gitlab.com/maneage/project
 $ git fetch origin-maneage maneage
 $ git checkout -b maneage --track origin-maneage/maneage
 ```
@@ -627,6 +629,10 @@ future.
      values in the fields, at this phase, its just important that they are
      not empty.
 
+   * In case you are using special versions of software, upload them and
+     put the correct Zenodo-based URL for that software in
+     'reproduce/software/config/urls.conf'.
+
    * *Save your project but do not yet publish*: Press the "Save" button
      (at the top or bottom of the page). Do not yet press "Publish" though,
      since that would make the project public, and freeze the DOI with any
@@ -654,6 +660,15 @@ future.
    form](https://archive.softwareheritage.org/save).
 
  - **Run a spell-check on `paper.tex`**: we all forget ;-)!
+
+ - **No empty macro files**: It can happen that you do not need any LaTeX
+   macros in some of the subMakefiles. During development, you may use
+   `touch $@` for that macro file's recipe. But some servers like arXiv
+   remove empty files which may cause a problem in the building. To avoid
+   this use the following recipe when you do not need any macros from a
+   subMakefile: `echo "% No macros needed here" > $@`. You can find the
+   empty macro files by running `ls -l tex/build/macros | awk '$5==0 {print
+   $NF}'`
 
  - **Zenodo/SoftwareHeritage links in paper**: put links to the Zenodo-DOI
    (and SoftwareHeritage source when you make it public) in your
@@ -804,6 +819,61 @@ future.
    `reproduce/analysis/make/initialize.mk`: go through the steps and add
    the necessary components until the checks pass.
 
+ - **Submission to a journal**: different journals accept submissions in
+   different formats, some accept LaTeX, some only want a PDF, or etc. It
+   would be good if you highlight in the cover-letter that your work is
+   reproducible and provide the Zenodo and Software Heritage links (if they
+   are public). If not, you can mention that everything is ready for such a
+   submission after acceptance.
+
+     * Some journals (like the "Astronomy and Astrophysics" journal)
+       require that only a single LaTeX file be submitted without any
+       commens (along with all the figures). In other words, they do not
+       want any sub-directories: only a single LaTeX file, one `.bbl` file
+       and one PDF per figure. Here is how you can do this:
+       ```shell
+       # If you don't already have 'latexpand' in your OS, install it:
+       $ tlmgr install latexpand
+
+       # Unpack the tarball and make a directory for a single-LaTeX source.
+       $ tar -xf maneaged-XXXXXXX.tar.gz
+       $ cd maneaged-XXXXXXX.tar.gz
+       $ mkdir one-latex
+
+       ## The '--empty-comments' and subsequent call to AWK (that removes
+       ## lines starting with '%') is because we need the lines ending in a
+       ## '%' for some LaTeX macros).
+       $ latexpand paper.tex --output=one-latex/paper-0.tex \
+                   --empty-comments
+       $ awk '!/^%/' one-latex/paper-0.tex > one-latex/paper.tex
+       $ rm one-latex/paper-0.tex
+
+       ## Copy the other necessary files (if you are using specific journal
+       ## style files, also copy them).
+       $ cp paper.bbl one-latex/
+       $ cp tex/tikz/*.pdf one-latex/
+
+       ## Correct the location of the images.
+       $ sed -i -e's|tex/tikz/|./|' one-latex/paper.tex
+
+       ## In case you have journal-specific files, also include them.
+       cp tex/src/XXXXX.bst tex/src/XXXXX.cls one-latex/
+       ```
+
+        * You can confirm the contents of the `one-latex` directory made
+          above by running `pdflatex paper` twice inside that directory
+          (the second time is to update the links). Your operating system's
+          LaTeX may not have all the necessary packages, in that case run
+          `tlmgr install XXXXX` (where `XXXXX` is the value of
+          `texlive-packages` in
+          `reproduce/software/config/texlive-packages.conf`. Afterwards,
+          clean up all the temporary files with this command:
+          ```shell
+          $ rm *.log *.aux *.auxlock *.bcf *.out *.xml
+          ```
+
+        * Upload the contents of this `one-latex` directory to the journal.
+
  - **Upload all deliverables to Zenodo**: With the datasets ready, you can
    now upload the following deliverables to Zenodo. Except for the data
    files, put the Git hash of your Maneaged project at the moment of
@@ -858,57 +928,6 @@ future.
 
  - *Update `metadata.conf`*: Once you have your final arXiv ID (formatted
     as: `1234.56789`) put it in `reproduce/analysis/config/metadata.conf`.
-
- - **Submission to a journal**: different journals accept submissions in
-   different formats, some accept LaTeX, some only want a PDF, or etc. It
-   would be good if you highlight in the cover-letter that your work is
-   reproducible and provide the Zenodo and Software Heritage links (if they
-   are public). If not, you can mention that everything is ready for such a
-   submission after acceptance.
-
-     * Some journals (like the "Astronomy and Astrophysics" journal)
-       require that only a single LaTeX file be submitted without any
-       commens (along with all the figures). In other words, they do not
-       want any sub-directories: only a single LaTeX file, one `.bbl` file
-       and one PDF per figure. Here is how you can do this:
-       ```shell
-       # If you don't already have 'latexpand' in your OS, install it:
-       $ tlmgr install latexpand
-
-       # Unpack the tarball and make a directory for a single-LaTeX source.
-       $ tar -xf maneaged-XXXXXXX.tar.gz
-       $ cd maneaged-XXXXXXX.tar.gz
-       $ mkdir one-latex
-
-       ## The '--empty-comments' and subsequent call to AWK (that removes
-       ## lines starting with '%') is because we need the lines ending in a
-       ## '%' for some LaTeX macros).
-       $ latexpand paper.tex --output=one-latex/paper-0.tex \
-                   --empty-comments
-       $ awk '!/^%/' one-latex/paper-0.tex > one-latex/paper.tex
-       $ rm one-latex/paper-0.tex
-
-       ## Copy the other necessary files (if you are using specific journal
-       ## style files, also copy them).
-       $ cp paper.bbl one-latex/
-       $ cp tex/tikz/*.pdf one-latex/
-
-       ## Correct the location of the images.
-       $ sed -i -e's|tex/tikz/|./|' one-latex/paper.tex
-       ```
-
-        * You can confirm the contents of the `one-latex` directory made
-          above by running `pdflatex paper` inside that directory. Your
-          operating system's LaTeX may not have all the necessary packages,
-          in that case run `tlmgr install XXXXX` (where `XXXXX` is the
-          value of `texlive-packages` in
-          `reproduce/software/config/texlive-packages.conf`. Afterwards,
-          clean up all the temporary files with this command:
-          ```shell
-          $ rm *.log *.aux *.auxlock *.bcf *.out *.xml
-          ```
-
-        * Upload the contents of this `one-latex` directory to the journal.
 
  - **Future versions**: Both Zenodo and arXiv allow uploading new versions
    after your first publication. So it is recommended to put more recent
@@ -1615,13 +1634,95 @@ large2.fits.txt: large1.fits.txt
         echo "done" > $@
 ```
 
-A more advanced Make
-programmer will use Make's [call
+A more advanced Make programmer will use Make's [call
 function](https://www.gnu.org/software/make/manual/html_node/Call-Function.html)
 to define a wrapper in `reproduce/analysis/make/initialize.mk`. This
 wrapper will replace `$(subst .txt,,XXXXX)`. Therefore, it will be possible
 to greatly simplify this repetitive statement and make the code even more
 readable throughout the whole project.
+
+### Intermediate files to manage many large files
+
+The "Large files" solution above can get inconvenient when you have many
+large files. Fortunately Make has the `.INTERMEDIATE` [Special
+targets](https://www.gnu.org/software/make/manual/html_node/Special-Targets.html)
+to simplify our work. In the previous examples, we have already seen the
+use of other special targets like `.PHONY` (to define a target that is not
+a file), or `.SECONDEXPANSION` (which allows prerequisite lists to be
+expanded a second time after all makefiles have been read in).
+
+At the end, Make automatically deletes all intermediate files (in case you
+don't want them to be deleted use the `.SECONDARY` special target
+instead). Furthermore, if an intermediate file does not exist, any existing
+targets depending on it will not be remade. The [Chains of Implicit
+Rules](https://www.gnu.org/software/make/manual/html_node/Chained-Rules.html)
+section of the GNU Make manual gives a very nice theoretical description of
+intermediate files and their usage in Make.
+
+Below is a minimal working example of the use of `.INTERMEDIATE`. In this
+example, `intermediate.txt` is the intermediate file, and will be deleted
+at the end (see the printed output that contains an `rm` command even
+though there is no such `rm` in the Makefile). Besides the deletion, an
+important useful aspect of this is that if you run Make again, even though
+the intermediate file does not exist, the targets that depend on it will
+not be remade.
+
+```make
+.INTERMEDIATE: intermediate.txt
+
+all: final
+
+input.txt:
+        echo "input" > $@
+
+intermediate.txt: input.txt
+        echo "Inter: from $$(cat $<)" > $@
+
+next.txt: intermediate.txt
+        echo "Next: from $$(cat $<)" > $@
+
+output.txt: next.txt
+        echo "Out: from $$(cat $<)" > $@
+
+final: output.txt
+```
+
+In some scenarios, the intermediate files may be so numerous or so large
+that it is impractical to keep them until the end of the build. In that
+case, you can delete each one manually with `rm` in the recipe that
+consumes it, as soon as it is no longer needed. If the intermediate files
+are generated from a variable, you can also declare them all at once by
+passing that variable to the `.INTERMEDIATE` target after it is
+defined. Below is a minimal working example. Here, `intermediate-*.txt` are
+declared as intermediate files, and each one is deleted by the recipe that
+builds the matching `output-*.txt` file. If you comment the `.INTERMEDIATE`
+line, you will see that the `output-*.txt` files are re-built on each run,
+but when the line is not commented, they are not re-built.
+
+```make
+numbers = 1 2 3 4
+
+all: final
+
+input.txt:
+	touch $@
+
+intermediate := $(foreach i,$(numbers),intermediate-$(i).txt)
+$(intermediate): intermediate-%.txt: input.txt
+	echo "Inter: $*" > $@
+
+outputs := $(foreach i,$(numbers),output-$(i).txt)
+$(outputs): output-%.txt: intermediate-%.txt
+	echo "Out from $$(cat $<)" > $@
+	rm $<  # Delete the intermediate file once it is no longer needed
+
+output-final.txt: $(outputs)
+	cat $^ > $@
+
+final: output-final.txt
+
+.INTERMEDIATE: $(intermediate)
+```
 
 ### Fast access to temporary files
 
@@ -1742,6 +1843,74 @@ $(targets): file-%.fits: file-$$(word 1,$$(subst -, ,%)).fits \
 final: $(targets)
 ```
 
+### Higher-level targets depending on a sub-set of lower-level targets
+
+In large pipelines, you go from lower-level targets to higher-level targets
+and it often happens that each higher-level target only depends on a subset
+of the lower-level targets. For example lets assume we have objects `a`,
+`b`, `c` and `d` that have data from the three filters `red`, `green` and
+`blue`. So the low-level targets will have formats like these:
+`file-a-red.txt`, `file-d-green.txt` and etc.
+
+In the example above, the high-level targets would be named `file-a.txt`
+and to create them, we want to merge all the low-level (monochromatic)
+files of the same object into one file. Example operations that the
+high-level recipe may apply on the lower-level files to merge them into one
+file include summation, mean, products, concatenation, and etc. In other
+words, the rule to build `file-a.txt` needs to have `file-a-red.txt`,
+`file-a-green.txt` and `file-a-blue.txt` in its prerequisite list.
+
+A first solution that may come to mind is to simply put all the low-level
+files as prerequisites of all high-level files. But this will cause a
+bottleneck when you have many low-level files. In other words, even though
+the low-level files of one high-level target are ready, Make will not start
+creating it immediately: it will wait for _all_ the low-level files to be
+built and then start building the first high-level file.
+
+Fortunately there is an easy solution to get what we want: to start
+building a high-level file as soon as its particular low-level targets have
+been made. The minimally working Makefile below demonstrates this. As
+described in the comments on top of the `$(chromatic)` rule, this uses GNU
+Make's [secondary
+expansion](https://www.gnu.org/software/make/manual/html_node/Secondary-Expansion.html).
+
+```make
+# Low-level target file components.
+objects = a b c d
+colors  = red green blue
+
+# Ultimate (first) target that depends on the last target in this Makefile
+# to simplify the writing of the rest (in a human-friendly manner:
+# redundant for Make). This is not necessray in Maneage; only to help the
+# readability of this file.
+all: final
+.PHONY: all final
+
+# This allows using functions in prequisite lists as described below.
+.SECONDEXPANSION:
+
+# The low-level (monochromatic: a single filter) targets.
+monochromatic-image := $(foreach o, $(objects), \
+                        $(foreach c, $(colors), $(o)-$(c).txt) )
+$(monochromatic-image):; touch $@
+
+# High-level target: each high-level target depends on a subset of the
+# low-level (monochromatic) targets. In particular, each high level object
+# file depends on the subset containing that object but across all possible
+# colour variations. All functions in the prerequisite need '$$(...)'
+# instead of '$(...)' to avoid expansion in the first parsing of the file
+# and let it get expanded in the second parsing (thus necessity of
+# '.SECONDEXPANSION' above).
+chromatic := $(foreach o, $(objects), $(o).txt)
+$(chromatic): %.txt: $$(foreach c, $(colors), %-$$(c).txt)
+	@echo "$@ depends on $^"
+
+# Dependency of 'all' (again: only for human-friendliness).
+final: $(chromatic)
+```
+
+
+
 
 
 ## Inputs (software tarballs and data)
@@ -1790,7 +1959,7 @@ published, you can also release the outputs repository, or you can just
 delete it if it is too large or un-necessary (it was just for convenience,
 and fully reproducible after all). For example Maneage's output is
 available for demonstration in [a
-separate](http://git.maneage.org/output-raw.git/) repository.
+separate](https://gitlab.com/maneage/output-raw.git) repository.
 
 
 
@@ -1909,11 +2078,19 @@ starting.
 
 In the list below, by clicking on the paper's publication year, you will be
 taken to the paper's indexed page on the [SciX Digital
-Library](https://scixplorer.org) (successor to the [NASA
-ADS](https://ui.adsabs.harvard.edu)) which contains further bibliographic
-information like title, DOI and etc, in a unified format (independent of
-which journal the paper is published in).
+Library](https://scixplorer.org) which contains further bibliographic
+information like title, DOI, references, citations, etc, in a unified
+format (independent of which journal the paper is published in).
 
+ - Akhlaghi et al. ([2026](https://scixplorer.org/abs/2026RNAAS..10..271A),
+   RNAAS Volume 10, Issue 9, id.271;
+   arXiv:[2609.15529](https://arxiv.org/abs/2609.15529)). The project's
+   version controlled source is on
+   [Codeberg](https://codeberg.org/gnuastro/papers/src/branch/maskfilled),
+   necessary software, outputs and backup of history are available at
+   [zenodo.22676761](https://doi.org/10.5281/zenodo.22676761); and the
+   archived git history is available at
+   [swh:1:dir:1e66d2aa83ed4af737dad2c3078c5132d684dd59](https://archive.softwareheritage.org/swh:1:dir:1e66d2aa83ed4af737dad2c3078c5132d684dd59;origin=https://codeberg.org/gnuastro/papers;visit=swh:1:snp:b01bd6dbc8f60bf9cb129230b2df06e9a7a40342;anchor=swh:1:rev:f88ffede74af625cbf44b4078abc7ba8692888a4).
  - Eskandarlou et
    al. ([2026](https://scixplorer.org/abs/2026A%26A...709A.210E), A&A
    Volume 709, id.A210, 17 pp;
@@ -2099,47 +2276,6 @@ model that you prefer). So it is only intended for those who would like to
 contribute to the core Maneage project, not those who only develop their
 own project.
 
-## Development workflow
-
-Maneage users can only use it by developing it, therefore Maneage is a very
-unique software: the boundary between a user and developer is blurry by
-design/philosophy. We hope that all users can contribute to the `maneage`
-branch for project-agnostic bugs/features that they fix/add. In this
-section, the development workflow is described:
- - At any point that you find a bug or want to share a fix, anyone is
-   welcome to open a "Bug" or "Task" on GNU Savannah (which is the main
-   project management interface of Maneage). In case the submitter already
-   has a commit to merge, they can fork Maneage (similar to [this forking
-   tutorial](https://www.gnu.org/software/gnuastro/manual/html_node/Forking-tutorial.html))
-   and share their commit in the Savannah post.
- - The review of bugs and merge requests will happen at the earliest
-   possible time for the maintainer. At this point, the maintainer will
-   create a new development branch over the `maneage` branch in a
-   development repository (not the main Maneage repository) and all
-   separate merge requests will be rebased over that branch. Finally, all
-   the commits in that branch will be `squash`ed into a single commit that
-   will be merged over the `maneage` branch. Of course, every contributor
-   will be acknowledged in the squashed commit for their contribution.
-   - The `squash`ing into a single commit is intentionally done because the
-     `maneage` branch is shared between all projects that use Maneage and
-     we do not want to introduce complexity in their history by preserving
-     all the various development commits that were done before the
-     merge.
-   - After the merge, the development branch may be deleted from the
-     development repository: any historically relevant point that you find
-     when making a commit should be written as comments within the source
-     (to be preserved during the squash) and not in the commit message.
- - Checklist for the maintainer:
-   - Make sure all contributors are properly acknowledged.
-   - In case any software was added in the 'maneage' branch or the version
-     of existing software was updated, upload/push the new tarballs to all
-     the backup repositories (in
-     `reproduce/software/config/servers-backup.conf`).
-   - The final commit amend (done to edit the final text of the commit
-     message) should be like this: `git commit --amend --date=now`. This
-     helps have a date on the commit that matches the merge (independent of
-     which development commit was squashed first).
-
 ## Future improvements
 
 This is an evolving project and as time goes on, it will evolve and become
@@ -2199,6 +2335,64 @@ configuration triggers a rebuild. 2) a single "store" can be used in many
 projects, thus saving space and configuration time for new projects (that
 commonly have large overlaps in lower-level programs).
 
+## Development workflow
+
+Maneage users can only use it by developing it, therefore Maneage is a very
+unique software: the boundary between a user and developer is blurry by
+design/philosophy. We hope that all users can contribute to the `maneage`
+branch for project-agnostic bugs/features that they fix/add. In this
+section, the development workflow is described:
+ - At any point that you find a bug or want to share a fix, anyone is
+   welcome to open a "Bug" or "Task" on GNU Savannah (which is the main
+   project management interface of Maneage). In case the submitter already
+   has a commit to merge, they can fork Maneage (similar to [this forking
+   tutorial](https://www.gnu.org/software/gnuastro/manual/html_node/Forking-tutorial.html))
+   and share their commit in the Savannah post.
+ - The review of bugs and merge requests will happen at the earliest
+   possible time for the maintainer. At this point, the maintainer will
+   create a new development branch over the `maneage` branch in a
+   development repository (not the main Maneage repository) and all
+   separate merge requests will be rebased over that branch. Finally, all
+   the commits in that branch will be `squash`ed into a single commit that
+   will be merged over the `maneage` branch. Of course, every contributor
+   will be acknowledged in the squashed commit for their contribution.
+   - The `squash`ing into a single commit is intentionally done because the
+     `maneage` branch is shared between all projects that use Maneage and
+     we do not want to introduce complexity in their history by preserving
+     all the various development commits that were done before the
+     merge.
+   - After the merge, the development branch may be deleted from the
+     development repository: any historically relevant point that you find
+     when making a commit should be written as comments within the source
+     (to be preserved during the squash) and not in the commit message.
+
+### Checklist for the maintainer
+
+Once the development branch is ready to be merged into the `maneage`
+branch, the maintainer will take the following steps:
+- Rebase (to `squash`) all the commits in the development branch as a
+  single commit over the latest `maneage` branch.
+- After the rebase, edit/amend the single commit message to fully describe
+  all the changes:
+   - Use `git commit --amend --date=now` to correct the date of the commit.
+   - When the users have to make changes in their work after merging with
+     this commit, start the commit message title with `IMPORTANT: `.
+   - Start the message body with a `Summary: ` paragraph that focuses on
+     changes the users need to make after they merge their project with
+     this commit. In particular, explicitly mention the software and
+     analysis aspects of their project; see previous commits for examples.
+   - Describe all the changes in a very clear and elaborate way for a
+     random reader to be able to follow (and understand the effect of this
+     commit on their project). Do not repeat things that are commented in
+     the code; see previous commits for examples.
+- Make sure all contributors are properly acknowledged.
+- In case any software was added in the 'maneage' branch or the version of
+  existing software was updated, upload/push the new tarballs to all the
+  backup repositories (in `reproduce/software/config/servers-backup.conf`).
+   - For the Git repositories, also go to SoftwareHeritage and activate a
+     new snapshot by clicking on the "Save code now".
+
+
 
 
 
@@ -2210,9 +2404,11 @@ commonly have large overlaps in lower-level programs).
 
 # Copyright information
 
-Contributors:\
+Authors:\
+Copyright (C) 2018-2026 Mohammad Akhlaghi <mohammad@akhlaghi.org>\
 Copyright (C) 2020-2026 Raul Infante-Sainz <infantesainz@gmail.com>\
-Copyright (C) 2021-2026 Boud Roukema <boud@astro.uni.torun.pl>
+Copyright (C) 2021-2026 Boud Roukema <boud@astro.uni.torun.pl>\
+Copyright (C) 2026-2026 Diana Korotun <1.diana.korotun@gmail.com>\
 
 This file is part of Maneage (https://maneage.org).
 

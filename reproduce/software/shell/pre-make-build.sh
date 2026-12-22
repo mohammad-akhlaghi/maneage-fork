@@ -70,7 +70,7 @@ export PATH="$bindir:$PATH"
 # Load the backup servers, but separate the first one.
 backupservers=""
 topbackupserver=""
-maneage_backup_urls=$(awk '!/^#/{printf "%s ", $1}' $backupfile)
+maneage_backup_urls=$(awk '!/^#/ && NF {printf "%s ", $1}' $backupfile)
 backupservers_all="$user_backup_urls $maneage_backup_urls"
 for b in $backupservers_all; do
     if [ x$topbackupserver = x ]; then

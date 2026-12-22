@@ -144,7 +144,7 @@ export DYLD_LIBRARY_PATH :=
 # reference for all software if their '-url' variable isn't defined (in
 # 'reproduce/software/config/urls.conf').
 downloadwrapper = ./reproduce/analysis/bash/download-multi-try.sh
-maneage_backup_urls := $(shell awk '!/^#/{printf "%s ", $$1}' \
+maneage_backup_urls := $(shell awk '!/^#/ && NF {printf "%s ", $$1}' \
                                reproduce/software/config/servers-backup.conf)
 backupservers_all = $(user_backup_urls) $(maneage_backup_urls)
 topbackupserver = $(word 1, $(backupservers_all))

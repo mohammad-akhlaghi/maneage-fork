@@ -357,7 +357,7 @@ $(ipydir)/astropy-$(astropy-version): \
 #	Do the basic build.
 	$(call pybuild, tar -xf, astropy-$(astropy-version),,, \
 	                GPEP517)
-	cp -pv $(dtexdir)/astropy.tex $(ictdir)/
+	cp $(dtexdir)/astropy.tex $(ictdir)/
 	echo "Astropy $(astropy-version) \citep{astropy2013,astropy2018}" > $@
 
 $(ipydir)/astropy-healpix-$(astropy-healpix-version): \
@@ -482,8 +482,8 @@ $(ipydir)/cython-$(cython-version): \
 	tarball=cython-$(cython-version).tar.lz
 	$(call import-source, $(cython-url), $(cython-checksum))
 	$(call pybuild, tar -xf, cython-$(cython-version),,, GPEP517)
-	cp -pv $(dtexdir)/cython.tex $(ictdir)/
-	echo "Cython $(cython-version) \citep{cython2011}" > $@
+	cp $(dtexdir)/cython.tex $(ictdir)/
+	echo "Cython $(cython-version) \citep{cython}" > $@
 
 $(ipydir)/esutil-$(esutil-version): $(ipydir)/numpy-$(numpy-version)
 	export CFLAGS="-std=c++14 $$CFLAGS"
@@ -729,8 +729,8 @@ $(ipydir)/kiwisolver-$(kiwisolver-version): \
 	$(call import-source, $(kiwisolver-url), $(kiwisolver-checksum))
 	$(call pybuild, tar -xf, kiwisolver-$(kiwisolver-version), , \
 	                Kiwisolver $(kiwisolver-version), GPEP517)
-	cp -pv $(dtexdir)/kiwisolver.tex $(ictdir)/
-	echo "Kiwisolver $(kiwisolver-version) \citep{cassowary2001}" > $@
+	cp $(dtexdir)/kiwisolver.tex $(ictdir)/
+	echo "Kiwisolver $(kiwisolver-version) \citep{kiwisolver}" > $@
 
 # 2025-05-21: As of Feb 2025, it appears the lscsoft group is not maintaining
 # python-ligo-lw and ligo-segments; the LIGO Computing Group forked these
@@ -842,7 +842,7 @@ $(ipydir)/matplotlib-$(matplotlib-version): \
 	fi
 	$(call pybuild, tar -xf, matplotlib-$(matplotlib-version),,, GPEP517)
 	cp $(dtexdir)/matplotlib.tex $(ictdir)/
-	echo "Matplotlib $(matplotlib-version) \citep{matplotlib2007}" > $@
+	echo "Matplotlib $(matplotlib-version) \citep{matplotlib}" > $@
 
 $(ipydir)/meson-$(meson-version): \
                          $(ibidir)/ninjabuild-$(ninjabuild-version) \
@@ -871,7 +871,7 @@ $(ipydir)/mpi4py-$(mpi4py-version): \
 	$(call import-source, $(mpi4py-url), $(mpi4py-checksum))
 	$(call pybuild, tar -xf, mpi4py-$(mpi4py-version),,, GPEP517)
 	cp $(dtexdir)/mpi4py.tex $(ictdir)/
-	echo "mpi4py $(mpi4py-version) \citep{mpi4py2011}" > $@
+	echo "mpi4py $(mpi4py-version) \citep{mpi4py}" > $@
 
 $(ipydir)/mpmath-$(mpmath-version): \
                      $(ipydir)/gpep517-$(gpep517-version) \
@@ -903,7 +903,7 @@ $(ipydir)/numpy-$(numpy-version): \
 	$(call pybuild, tar -xf, numpy-$(numpy-version),$$conf, \
 	                Numpy $(numpy-version), GPEP517)
 	cp $(dtexdir)/numpy.tex $(ictdir)/
-	echo "Numpy $(numpy-version) \citep{numpy2020}" > $@
+	echo "Numpy $(numpy-version) \citep{numpy}" > $@
 
 $(ipydir)/packaging-$(packaging-version): \
                     $(ipydir)/pyparsing-$(pyparsing-version)
@@ -1200,7 +1200,7 @@ $(ipydir)/scipy-$(scipy-version): \
 	conf="$$(pwd)/reproduce/software/config/numpy-scipy.cfg"
 	$(call pybuild, tar -xf, scipy-$(scipy-version),$$conf,, GPEP517)
 	cp $(dtexdir)/scipy.tex $(ictdir)/
-	echo "Scipy $(scipy-version) \citep{scipy2020}" > $@
+	echo "Scipy $(scipy-version) \citep{scipy}" > $@
 
 $(ipydir)/secretstorage-$(secretstorage-version): \
                         $(ipydir)/jeepney-$(jeepney-version) \
