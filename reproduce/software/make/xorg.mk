@@ -14,8 +14,8 @@
 #
 # ------------------------------------------------------------------------
 #
-# Copyright (C) 2021-2026 Mohammad Akhlaghi <mohammad@akhlaghi.org>
-# Copyright (C) 2021-2026 Raul Infante-Sainz <infantesainz@gmail.com>
+# Copyright (C) 2021-2027 Mohammad Akhlaghi <mohammad@akhlaghi.org>
+# Copyright (C) 2021-2027 Raul Infante-Sainz <infantesainz@gmail.com>
 #
 # This Makefile is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by

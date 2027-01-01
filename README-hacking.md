@@ -292,8 +292,8 @@ been explained here), please let us know to correct it.
      and generally, all the files you modified in the previous step.
 
      ```
-     Copyright (C) 2018-2026 Existing Name <existing@email.address>
-     Copyright (C) 2026-2026 YOUR NAME <YOUR@EMAIL.ADDRESS>
+     Copyright (C) 2018-2027 Existing Name <existing@email.address>
+     Copyright (C) 2027-2027 YOUR NAME <YOUR@EMAIL.ADDRESS>
      ```
 
  10. **Configure Git for fist time**: If this is the first time you are
@@ -2405,10 +2405,10 @@ branch, the maintainer will take the following steps:
 # Copyright information
 
 Authors:\
-Copyright (C) 2018-2026 Mohammad Akhlaghi <mohammad@akhlaghi.org>\
-Copyright (C) 2020-2026 Raul Infante-Sainz <infantesainz@gmail.com>\
-Copyright (C) 2021-2026 Boud Roukema <boud@astro.uni.torun.pl>\
-Copyright (C) 2026-2026 Diana Korotun <1.diana.korotun@gmail.com>\
+Copyright (C) 2018-2027 Mohammad Akhlaghi <mohammad@akhlaghi.org>\
+Copyright (C) 2020-2027 Raul Infante-Sainz <infantesainz@gmail.com>\
+Copyright (C) 2021-2027 Boud Roukema <boud@astro.uni.torun.pl>\
+Copyright (C) 2026-2027 Diana Korotun <1.diana.korotun@gmail.com>\
 
 This file is part of Maneage (https://maneage.org).
 
